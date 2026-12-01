@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The twelve-point case of the powerset partition game},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{The twelve-point case of the powerset partition game}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+In Wiesner's powerset partition game, the aim is to activate at least half the
+blocks of a partition of the nonempty subsets of a finite ground set. We
+prove the twelve-point case. The certificate enumerates 347,276 profiles of
+minimum covers by reachable terminal sets. An upper bound on shattered traces
+uses the block capacities of positions one move short of the target length.
+A lower bound on the same witness count uses integer prices for the terminal
+scores.
+\end{abstract}
+
+\section{Rules and previously treated ranges}
+Let $V$ be a finite nonempty set and partition its nonempty subsets into $m$
+nonempty blocks. Choose the first point freely. Given the chosen set $P$, a
+block is active if at least one of its members meets $P$. A legal next point
+belongs to a member of an active block that is disjoint from $P$. A reachable
+terminal set is the chosen set of a legal play at which no move remains.
+Active blocks stay active, and every prefix extends to a terminal play because
+each move adds a point. Wiesner asks whether some terminal play activates at
+least $\lceil m/2\rceil$ blocks \cite{wiesner}.
+
+\begin{theorem}
+For every partition with $1\le |V|\le12$, some terminal play attains the target.
+\end{theorem}
+
+Previous certificates handle $|V|\le11$, and the terminal cover theorem
+handles $m\le24$ on every ground set \cite{eleven,few}. The density bound
+handles $m\ge126$ for $|V|=12$ \cite{density}. We prove the remaining cases
+$25\le m\le125$ on twelve points. Assume a counterexample in this range,
+and write $t=\lceil m/2\rceil-1$. All legal prefixes have score at most $t$.
+After $k$ selections, at most $2^{12-k}-1$ blocks are inactive, since each
+inactive block has a distinct nonempty member on the unchosen points.
+For the following choices of $k$ this is at most $\lfloor m/2\rfloor$.
+Consequently no legal $k$-point prefix exists. Write $r=12-k+1$ and $d=k-3$.
+\[
+\begin{array}{c|rrr}
+ m & 25\text{--}29 & 30\text{--}61 & 62\text{--}125\\\hline
+ k &9&8&7\\
+ r &4&5&6\\
+ d &6&5&4
+\end{array}
+\]
+
+\section{Profiles and the block counts}
+Reachable terminal sets cover $V$ because each point can be chosen first.
+Choose a smallest such cover $J_1,\ldots,J_q$. If at most two terminals
+cover $V$, their combined scores are at least $m>2t$, since each block has a
+nonempty member. Hence $q\ge3$. For each $i$ there is a private point in $J_i$
+outside every other $J_j$, as removing $J_i$ would otherwise leave a cover.
+Put $\tau(x)=\{i:x\in J_i\}$ and $\sigma(S)=\bigcup_{x\in S}\tau(x)$.
+Every block has a common signature $\sigma(S)$ for its members. Otherwise
+some terminal would activate that block and leave a member disjoint from the
+chosen set, permitting another move. Every nonempty signature occurs by
+choosing private points. Thus $2^q-1\le m\le125$, and $q\le6$.
+
+If $q=3$, write $a_i,b_{ij},c$ for the counts of blocks of signatures
+$\{i\},\{i,j\},[3]$. For distinct $i,j,k$, the two terminal scores at $J_j,J_k$
+sum to $m-a_i+b_{jk}+c$. Since each score is at most $t$, we have
+$a_i\ge m-2t+b_{jk}+c\ge3$. Only subsets of the private points of $J_i$
+have signature $\{i\}$, so at least two such points exist.
+
+For each nonempty $I\subseteq[q]$, set $V_I=\{x:\tau(x)\subseteq I\}$. It has
+signature $I$ because it includes a private point of each label in $I$.
+Every member with signature $I$ is a subset of $V_I$. Call the block
+containing $V_I$ the baseline block. Its union is $V_I$. Let $C_I$ be the
+number of members of signature $I$, and let $e_I$ count blocks of that
+signature beyond the baseline. The terminal scores give
+\begin{equation}\label{caps}
+\begin{aligned}
+ E&=m-(2^q-1)=\sum_I e_I, & 0&\le e_I\le C_I-1,\\
+ \sum_{I\ni i}e_I&\le c_0=t-2^{q-1}, &
+ \sum_I (|I|-1)e_I&\le D=qc_0-E.
+\end{aligned}
+\end{equation}
+There are $2^{q-1}$ baseline blocks at each terminal. The last inequality
+sums the individual caps and subtracts $E$.
+
+\section{Upper bounds on move witnesses}
+Let $U(S)$ be the union of the block containing $S$. Put
+$W=\sum_{S\ne\varnothing}|U(S)\setminus S|$ and
+$\mathcal D_x=\{S:x\in U(S)\setminus S\}$. Counting pairs $(x,S)$ gives
+$W=\sum_x|\mathcal D_x|$. Every $S\in\mathcal D_x$ can witness a move from
+start $x$ while it is disjoint from the chosen set, since its block is
+active from the start. A family shatters $T$ if its intersections with $T$
+include all subsets of $T$. If $\mathcal D_x$ shatters $T$, one may choose
+all points of $T$ after $x$ using singleton traces. A member of empty trace
+then permits another move because it is nonempty and avoids $x$ and $T$.
+Thus $\mathcal D_x$ shatters only sets of size at most $d$, and a trace of
+size $d$ produces a $(k-1)$-point prefix.
+
+A set family has at most as many members as shattered sets. To see this,
+project onto all but one coordinate, separating the two possible values
+at that coordinate into families $A$ and $B$. Every set shattered by
+$A\cup B$ is shattered by the original family. Every set shattered by
+$A\cap B$ can be extended by the deleted coordinate and is then shattered
+by the original family, since each trace lifts with either value. These
+two collections are disjoint. Induction and
+$|A\cup B|+|A\cap B|=|A|+|B|$ give the claim, starting on the empty ground
+set, where the empty family shatters nothing and the singleton family
+$\{\varnothing\}$ shatters $\varnothing$.
+
+For $i\in\tau(x)$, every $S\in\mathcal D_x$ meets $J_i$ by the common
+signature of the members of its block. Since $x\notin S$, a shattered set
+$T$ cannot contain $J_i\setminus\{x\}$. Such containment would forbid the
+empty trace. Counting all pairs $(x,T)$ with $|T|\le d$ meeting these
+necessary conditions gives the initial upper bound on $W$. Here and below
+$T\subseteq V\setminus\{x\}$. The program can count by inclusion--exclusion
+on the forbidden containments. If a set of forbidden containments requires
+$u$ fixed points, the number of traces of size at most $b$ satisfying those
+containments is $\sum_{j=0}^{b-u}\binom{11-u}{j}$, interpreted as zero for
+$b<u$.
+
+\subsection{Using the positions one move short of length $k$}
+For a possible residual set $R$ of size $r$, let $C_I(R)$ count the members
+of signature $I$ contained in $R$, and put $b_I(R)=1$ if $V_I\subseteq R$
+and $0$ otherwise. The baseline block is inactive exactly when $b_I(R)=1$.
+Every inactive extra block of signature $I$ needs a distinct nonempty member
+in $R$ other than the reserved baseline member $V_I$. Its count is at most
+$h_I=\min\{c_0,C_I(R)-b_I(R)\}$, using \eqref{caps} and $I\ne\varnothing$.
+Thus at least $K=m-t-\sum_I b_I(R)$ extra blocks must be inactive. If $K>0$
+that requires $K\le E$. For each $L\subseteq[q]$, form a list of $h_I$ slots
+of cost $|I\cap L|$ for each $I$. An actual collection of $K$ inactive extras
+uses distinct slots and has total cost at most $|L|c_0$ by \eqref{caps}.
+Therefore there must be $K$ slots, and the cheapest $K$ must cost at most
+$|L|c_0$ for every $L$. Call $R$ viable if it passes these necessary tests,
+with no additional restriction when $K\le0$. If a chosen covering terminal
+of size $k-1$ has nonviable complement, the profile is excluded.
+
+For $|T|=d$, put $Q=V\setminus(\{x\}\cup T)$, so $|Q|=r+1$. If $T$ is
+shattered, its empty trace is realized by a nonempty witness $S\subseteq Q$.
+For each $y\in S$, the next move can select $y$, so $Q\setminus\{y\}$ is
+viable. The set of all $y\in Q$ admitting this move via the viability test
+must therefore meet every $J_i$ for $i\in\tau(x)$, since $S$ meets each such
+terminal. Retain only pairs $(x,T)$ of size $d$ passing this further test.
+Add the retained count to the initial count for sizes at most $d-1$ to get
+the refined upper bound on $W$.
+
+\section{Lower bounds and the certificate}
+For all members $S$ with signature $I$, summing $|V_I|-|S|$ gives the
+baseline cost $W_{0,I}$. An extra block of union $U\subseteq V_I$ reduces
+that cost for each of its members by $|V_I|-|U|$. Define $s_I$ as the
+maximum of $(|V_I|-|U|)C(U,I)$ over subsets $U$ of signature $I$, where
+$C(U,I)$ is the number of subsets of $U$ with signature $I$. This bounds
+the saving of one block because all its members lie in its union.
+Inclusion--exclusion gives
+$C(U,I)=\sum_{L\subseteq I}(-1)^{|I|-|L|}2^{|U\cap V_L|}$ with $V_\varnothing=\varnothing$.
+
+Let $B_I(j)$ count members of signature $I$ within distance $j$ of $V_I$,
+where distance means $|V_I|-|S|$. Inside a block of union $U$, each member
+$S$ within distance $j$ of $U$ maps to $S\cup(V_I\setminus U)$ within distance
+$j$ of $V_I$. Its signature stays $I$, and the map is injective because
+intersecting the image with $U$ recovers $S$. Across the $e+1$ blocks of the
+signature, at most $(e+1)B_I(j)$ members are within distance $j$ of their own
+union. Summing lower bounds on the numbers at distance greater than $j$
+for $0\le j<12$ gives a lower bound on their total cost. In particular,
+writing $G_I(e)$ for the following upper bound on savings gives
+\[
+ G_I(e)=\min\left\{e s_I, \ W_{0,I}-\sum_{j=0}^{11}
+                 \max\{0,C_I-(e+1)B_I(j)\}\right\},\qquad G_I(0)=0.
+\]
+The program first uses the second term by itself and computes $s_I$ for
+profiles requiring a stronger test.
+
+For each signature, list the increments $G_I(j)-G_I(j-1)$ for
+$1\le j\le\min(c_0,C_I-1)$. In a test covering several $m$ values at once,
+the list extends up to the largest cap being tested. If $e_I$ extras are
+used, the first $e_I$ increments sum to $G_I(e_I)$. Assign any nonnegative
+price $\lambda_i$ to the cap for label $i$, and subtract $\sum_{i\in I}\lambda_i$
+from every increment of signature $I$. The original $E$ chosen increments
+sum to at most the sum of the largest $E$ adjusted increments plus
+$c_0\sum_i\lambda_i$ by \eqref{caps}. The same argument with price
+$\rho(|I|-1)$ and budget $\rho D$ applies to the aggregate cap. Thus any
+price considered by the program yields a valid upper bound on savings.
+Subtract this bound from $\sum_I W_{0,I}$ and compare with the upper bound
+on $W$. A strict excess excludes the profile and block count. The choice
+of prices affects which bound the program finds, and every reported
+exclusion is checked with integer arithmetic.
+
+The verifier enumerates sorted multisets of point types after installing
+one compulsory copy of each singleton type, or two copies when $q=3$.
+The compulsory multiset is invariant under the label permutations. Keep the
+lexicographically least sorted list in each orbit of the remaining types.
+A nonminimal sorted prefix cannot extend to a minimal full list. Indeed,
+a permutation that reduces the prefix continues to reduce the list after
+completion because adding and sorting the other types can only lower each
+of the first prefix-length entries. Burnside's lemma independently
+checks the enumeration. A cycle of length $j$ of the permutation on the
+nonempty types contributes $1+X^j+X^{2j}+\cdots$ to the fixed multiset count,
+since it requires a uniform multiplicity. Extract the coefficient at the
+number of free points and average over all permutations.
+
+\begin{center}
+\begin{tabular}{r|r|r|r}
+$q$ & Profiles & Residual tests & Individual price bounds\\\hline
+3&196&359&359\\
+4&15,864&3,137&2,787\\
+5&108,182&42&36\\
+6&223,034&0&0
+\end{tabular}
+\end{center}
+The verifier excludes every admissible profile and block-count pair. An
+additional run computes the signature counts by direct subset enumeration
+for the profiles that use the single-block bound, and checks their initial
+trace counts by listing candidate pairs. The two runs give identical
+certificate summaries. This proves the twelve-point cases in the remaining
+range and completes the theorem.
+
+\section*{AI assistance}
+Zhang Weizhi (Capital Medical University) directed the project. OpenAI Codex
+developed the bounds, wrote and ran the verifier, and drafted the paper.
+The certificate and both counting methods are available for independent
+reproduction. Independent human review has not been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F. Wiesner, \emph{Improved conjecture about partitions of
+the powerset without the empty set}, MathOverflow 455120 (2023).
+\href{https://mathoverflow.net/questions/455120}{Original question}.
+\bibitem{eleven} Zhang Weizhi, \emph{An exact certificate for the eleven-point
+powerset partition game} (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-eleven}{Repository}.
+\bibitem{few} Zhang Weizhi, \emph{Terminal covers in the powerset partition game}
+(2026). \href{https://github.com/Thaumy810975/powerset-partition-terminal-covers}{Repository}.
+\bibitem{density} Zhang Weizhi, \emph{A density bound for the powerset partition game}
+(2026). \href{https://github.com/Thaumy810975/powerset-partition-game-density}{Repository}.
+\end{thebibliography}
+\end{document}

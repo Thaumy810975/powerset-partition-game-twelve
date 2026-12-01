@@ -1,0 +1,5 @@
+q=3: 196 profiles, 10324 admissible pairs, 359 residual tests, 359 individual price bounds
+q=4: 15864 profiles, 703920 admissible pairs, 3137 residual tests, 2787 individual price bounds
+q=5: 108182 profiles, 6633958 admissible pairs, 42 residual tests, 36 individual price bounds
+q=6: 223034 profiles, 11086137 admissible pairs, 0 residual tests, 0 individual price bounds
+PASS: all twelve-point cases with 25 through 125 blocks
